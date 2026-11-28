@@ -1,0 +1,27 @@
+# Maven / Java / STS
+target/
+*/target/
+*.class
+*.jar
+*.war
+*.ear
+*.log
+hs_err_pid*
+
+# Eclipse / Spring Tool Suite
+.metadata/
+.recommenders/
+*.tmp
+*.bak
+*.swp
+*~.nib
+
+# Node / React Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.env.local
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
