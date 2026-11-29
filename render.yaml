@@ -14,7 +14,7 @@ services:
       - key: PORT
         value: 8761
       - key: EUREKA_HOSTNAME
-        value: bistroflow-eureka
+        value: bistroflow-eureka.onrender.com
 
   - type: web
     name: bistroflow-user-service
@@ -46,7 +46,15 @@ services:
           name: bistroflow-db
           property: password
       - key: EUREKA_URI
-        value: http://bistroflow-eureka:8761/eureka/
+        value: https://bistroflow-eureka.onrender.com/eureka/
+      - key: EUREKA_PREFER_IP
+        value: false
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-user-service.onrender.com
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: true
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: false
 
   - type: web
     name: bistroflow-menu-service
@@ -78,7 +86,15 @@ services:
           name: bistroflow-db
           property: password
       - key: EUREKA_URI
-        value: http://bistroflow-eureka:8761/eureka/
+        value: https://bistroflow-eureka.onrender.com/eureka/
+      - key: EUREKA_PREFER_IP
+        value: false
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-menu-service.onrender.com
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: true
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: false
 
   - type: web
     name: bistroflow-order-service
@@ -110,7 +126,15 @@ services:
           name: bistroflow-db
           property: password
       - key: EUREKA_URI
-        value: http://bistroflow-eureka:8761/eureka/
+        value: https://bistroflow-eureka.onrender.com/eureka/
+      - key: EUREKA_PREFER_IP
+        value: false
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-order-service.onrender.com
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: true
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: false
 
   - type: web
     name: bistroflow-kitchen-batch-service
@@ -142,7 +166,15 @@ services:
           name: bistroflow-db
           property: password
       - key: EUREKA_URI
-        value: http://bistroflow-eureka:8761/eureka/
+        value: https://bistroflow-eureka.onrender.com/eureka/
+      - key: EUREKA_PREFER_IP
+        value: false
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-kitchen-batch-service.onrender.com
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: true
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: false
 
   - type: web
     name: bistroflow-api-gateway
@@ -154,4 +186,12 @@ services:
       - key: PORT
         value: 8080
       - key: EUREKA_URI
-        value: http://bistroflow-eureka:8761/eureka/
+        value: https://bistroflow-eureka.onrender.com/eureka/
+      - key: EUREKA_PREFER_IP
+        value: false
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-api-gateway.onrender.com
+      - key: EUREKA_SECURE_PORT_ENABLED
+        value: true
+      - key: EUREKA_NON_SECURE_PORT_ENABLED
+        value: false

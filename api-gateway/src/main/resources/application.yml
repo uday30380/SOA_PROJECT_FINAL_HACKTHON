@@ -107,7 +107,11 @@ eureka:
     eureka-server-connect-timeout-seconds: 5
     eureka-server-read-timeout-seconds: 5
   instance:
-    prefer-ip-address: true
+    hostname: ${EUREKA_HOSTNAME:localhost}
+    prefer-ip-address: ${EUREKA_PREFER_IP:true}
+    secure-port-enabled: ${EUREKA_SECURE_PORT_ENABLED:false}
+    non-secure-port-enabled: ${EUREKA_NON_SECURE_PORT_ENABLED:true}
+    secure-port: ${EUREKA_SECURE_PORT:443}
     instance-id: ${spring.application.name}:${random.value}
     lease-renewal-interval-in-seconds: 10
     lease-expiration-duration-in-seconds: 30
