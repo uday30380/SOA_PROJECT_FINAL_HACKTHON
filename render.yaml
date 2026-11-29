@@ -135,6 +135,10 @@ services:
         value: true
       - key: EUREKA_NON_SECURE_PORT_ENABLED
         value: false
+      - key: MENU_SERVICE_URL
+        value: https://bistroflow-menu-service.onrender.com
+      - key: KITCHEN_BATCH_SERVICE_URL
+        value: https://bistroflow-kitchen-batch-service.onrender.com
 
   - type: web
     name: bistroflow-kitchen-batch-service
@@ -195,3 +199,11 @@ services:
         value: true
       - key: EUREKA_NON_SECURE_PORT_ENABLED
         value: false
+      - key: USER_SERVICE_URI
+        value: https://bistroflow-user-service.onrender.com
+      - key: MENU_SERVICE_URI
+        value: https://bistroflow-menu-service.onrender.com
+      - key: ORDER_SERVICE_URI
+        value: https://bistroflow-order-service.onrender.com
+      - key: KITCHEN_BATCH_SERVICE_URI
+        value: https://bistroflow-kitchen-batch-service.onrender.com

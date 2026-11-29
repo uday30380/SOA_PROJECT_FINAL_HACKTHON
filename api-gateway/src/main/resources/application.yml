@@ -27,53 +27,53 @@ spring:
             maxAge: 3600
       routes:
         - id: auth-route
-          uri: lb://user-service
+          uri: ${USER_SERVICE_URI:lb://user-service}
           predicates:
             - Path=/api/auth/**
 
         - id: user-route
-          uri: lb://user-service
+          uri: ${USER_SERVICE_URI:lb://user-service}
           predicates:
             - Path=/api/users/**
 
         - id: menu-route
-          uri: lb://menu-service
+          uri: ${MENU_SERVICE_URI:lb://menu-service}
           predicates:
             - Path=/api/menu/**
 
         - id: order-route
-          uri: lb://order-service
+          uri: ${ORDER_SERVICE_URI:lb://order-service}
           predicates:
             - Path=/api/orders/**
 
         - id: kitchen-batch-route
-          uri: lb://kitchen-batch-service
+          uri: ${KITCHEN_BATCH_SERVICE_URI:lb://kitchen-batch-service}
           predicates:
             - Path=/api/kitchen-batches/**
 
         - id: user-docs-route
-          uri: lb://user-service
+          uri: ${USER_SERVICE_URI:lb://user-service}
           predicates:
             - Path=/v3/api-docs/user-service/**
           filters:
             - RewritePath=/v3/api-docs/user-service(?<segment>/?.*), /v3/api-docs${segment}
 
         - id: menu-docs-route
-          uri: lb://menu-service
+          uri: ${MENU_SERVICE_URI:lb://menu-service}
           predicates:
             - Path=/v3/api-docs/menu-service/**
           filters:
             - RewritePath=/v3/api-docs/menu-service(?<segment>/?.*), /v3/api-docs${segment}
 
         - id: order-docs-route
-          uri: lb://order-service
+          uri: ${ORDER_SERVICE_URI:lb://order-service}
           predicates:
             - Path=/v3/api-docs/order-service/**
           filters:
             - RewritePath=/v3/api-docs/order-service(?<segment>/?.*), /v3/api-docs${segment}
 
         - id: kitchen-batch-docs-route
-          uri: lb://kitchen-batch-service
+          uri: ${KITCHEN_BATCH_SERVICE_URI:lb://kitchen-batch-service}
           predicates:
             - Path=/v3/api-docs/kitchen-batch-service/**
           filters:
