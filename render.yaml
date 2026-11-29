@@ -1,0 +1,158 @@
+databases:
+  - name: bistroflow-db
+    databaseName: restaurant_db
+    user: postgres
+    plan: free
+
+services:
+  - type: web
+    name: bistroflow-eureka
+    runtime: docker
+    dockerfilePath: ./eureka-server/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8761
+      - key: EUREKA_HOSTNAME
+        value: bistroflow-eureka
+
+  - type: web
+    name: bistroflow-user-service
+    runtime: docker
+    dockerfilePath: ./KL1.1/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8081
+      - key: PGHOST
+        fromDatabase:
+          name: bistroflow-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: bistroflow-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: bistroflow-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: bistroflow-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: bistroflow-db
+          property: password
+      - key: EUREKA_URI
+        value: http://bistroflow-eureka:8761/eureka/
+
+  - type: web
+    name: bistroflow-menu-service
+    runtime: docker
+    dockerfilePath: ./KL2.1/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8082
+      - key: PGHOST
+        fromDatabase:
+          name: bistroflow-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: bistroflow-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: bistroflow-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: bistroflow-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: bistroflow-db
+          property: password
+      - key: EUREKA_URI
+        value: http://bistroflow-eureka:8761/eureka/
+
+  - type: web
+    name: bistroflow-order-service
+    runtime: docker
+    dockerfilePath: ./KL3.1/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8083
+      - key: PGHOST
+        fromDatabase:
+          name: bistroflow-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: bistroflow-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: bistroflow-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: bistroflow-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: bistroflow-db
+          property: password
+      - key: EUREKA_URI
+        value: http://bistroflow-eureka:8761/eureka/
+
+  - type: web
+    name: bistroflow-kitchen-batch-service
+    runtime: docker
+    dockerfilePath: ./kitchen-batch-service/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8084
+      - key: PGHOST
+        fromDatabase:
+          name: bistroflow-db
+          property: host
+      - key: PGPORT
+        fromDatabase:
+          name: bistroflow-db
+          property: port
+      - key: PGDATABASE
+        fromDatabase:
+          name: bistroflow-db
+          property: database
+      - key: PGUSER
+        fromDatabase:
+          name: bistroflow-db
+          property: user
+      - key: PGPASSWORD
+        fromDatabase:
+          name: bistroflow-db
+          property: password
+      - key: EUREKA_URI
+        value: http://bistroflow-eureka:8761/eureka/
+
+  - type: web
+    name: bistroflow-api-gateway
+    runtime: docker
+    dockerfilePath: ./api-gateway/Dockerfile
+    dockerContext: .
+    plan: free
+    envVars:
+      - key: PORT
+        value: 8080
+      - key: EUREKA_URI
+        value: http://bistroflow-eureka:8761/eureka/
